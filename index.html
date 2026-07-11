@@ -143,6 +143,8 @@
         .install-card ol b{color:#e8edf5}
         .install-card .apk-btn{display:inline-block;margin:8px 0 12px;padding:12px 24px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border-radius:12px;text-decoration:none;font-weight:600;transition:all .3s}
         .install-card .apk-btn:hover{transform:scale(1.05);box-shadow:0 6px 25px rgba(37,99,235,.4)}
+        .install-card .opcao-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:14px 16px;margin:8px 0}
+        .install-card .opcao-box strong{color:#60a5fa}
         .note{font-size:.75rem;color:#6b8aaa;text-align:center;margin-top:16px;line-height:1.6}
         .qr-pulse{position:relative;display:inline-block}
         .qr-pulse::before{content:'';position:absolute;inset:-8px;border-radius:16px;border:1.5px solid #3b82f6;opacity:0;animation:qrpulse 2.2s ease-out infinite}
@@ -186,12 +188,85 @@
         .plan-card .price{font-size:2.8rem;font-weight:900;color:#fff;margin:.3rem 0}
         .plan-card .price span{font-size:1rem;font-weight:400;color:#6b8aaa}
         .plan-card .old-price{color:#4a6a8a;text-decoration:line-through;font-size:1rem;margin-bottom:.2rem}
-        @media(max-width:768px){.hero-content h1{font-size:2.2rem}.hero-content p{font-size:1rem}.hero-stats{gap:1.5rem}.section-title{font-size:1.8rem}.plan-card .price{font-size:2.2rem}.plans-grid{grid-template-columns:1fr;max-width:400px;margin:0 auto}.btn-whatsapp-float{padding:.8rem 1.2rem;font-size:.8rem}.movie-card{width:120px}.movie-card .poster{height:160px}.channel-card{width:110px;height:100px}.channel-card .channel-logo{width:50px;height:50px}.checkout-container{padding:20px 16px 30px}}
-        @media(max-width:480px){.hero-content h1{font-size:1.6rem}.hero-stats .stat .number{font-size:1.5rem}.devices-grid{grid-template-columns:1fr 1fr}.categories-grid{grid-template-columns:1fr 1fr}.diffs-grid{grid-template-columns:1fr}.movie-card{width:100px}.movie-card .poster{height:140px}.movie-card .info .name{font-size:.65rem}.channel-card{width:90px;height:80px;padding:.5rem}.channel-card .channel-logo{width:40px;height:40px}.channel-card .name{font-size:.5rem}}
+
+        /* NOTIFICAÇÃO DE ASSINATURA */
+        .notificacao{
+            position:fixed;
+            bottom:100px;
+            right:20px;
+            z-index:200;
+            background:rgba(6,10,18,.95);
+            border:1px solid rgba(59,130,246,.2);
+            border-radius:16px;
+            padding:16px 20px;
+            max-width:340px;
+            backdrop-filter:blur(20px);
+            box-shadow:0 10px 40px rgba(0,0,0,.6);
+            transform:translateX(120%);
+            transition:transform .5s cubic-bezier(.34,1.56,.64,1);
+            display:flex;
+            align-items:center;
+            gap:14px;
+        }
+        .notificacao.show{transform:translateX(0)}
+        .notificacao .icone{
+            width:44px;
+            height:44px;
+            border-radius:50%;
+            background:linear-gradient(135deg,#2563eb,#1d4ed8);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:1.4rem;
+            flex:none
+        }
+        .notificacao .texto{flex:1}
+        .notificacao .texto .nome{
+            font-weight:700;
+            font-size:.85rem;
+            color:#fff;
+            display:block
+        }
+        .notificacao .texto .plano{
+            font-size:.75rem;
+            color:#60a5fa;
+            display:block
+        }
+        .notificacao .texto .tempo{
+            font-size:.65rem;
+            color:#6b8aaa;
+            display:block;
+            margin-top:2px
+        }
+        .notificacao .fechar{
+            background:0;
+            border:0;
+            color:#6b8aaa;
+            font-size:1.2rem;
+            cursor:pointer;
+            padding:0 4px;
+            transition:color .3s
+        }
+        .notificacao .fechar:hover{color:#fff}
+
+        @media(max-width:768px){.notificacao{max-width:300px;right:10px;bottom:90px;padding:14px 16px}}
+        @media(max-width:480px){.notificacao{max-width:280px;right:10px;bottom:80px;padding:12px 14px}.notificacao .icone{width:36px;height:36px;font-size:1.1rem}}
     </style>
 </head>
 <body>
 <div class="bg"><div class="circle circle-1"></div><div class="circle circle-2"></div><div class="circle circle-3"></div></div>
+
+<!-- NOTIFICAÇÃO DE ASSINATURA -->
+<div class="notificacao" id="notificacao">
+    <div class="icone">🎬</div>
+    <div class="texto">
+        <span class="nome" id="notifNome">João Silva</span>
+        <span class="plano" id="notifPlano">assinou o plano <strong>Completo</strong></span>
+        <span class="tempo" id="notifTempo">Há poucos segundos</span>
+    </div>
+    <button class="fechar" onclick="fecharNotificacao()">✕</button>
+</div>
+
 <header class="header">
     <a href="#" class="logo"><h1>🎬 CleanVids</h1><span>Stream · Sem enrolação</span></a>
     <nav><a href="#inicio">Início</a><a href="#categorias">Categorias</a><a href="#dispositivos">Dispositivos</a><a href="#planos">Planos</a><a href="#faq">FAQ</a></nav>
@@ -215,13 +290,13 @@
 <div class="progress"><div class="ch active" data-ch="1"><b>CH 01</b>Plataforma</div><div class="ch" data-ch="2"><b>CH 02</b>Plano</div><div class="ch" data-ch="3"><b>CH 03</b>Pagamento</div><div class="ch" data-ch="4"><b>CH 04</b>Instalação</div></div>
 
 <!-- STEP 1: PLATAFORMA -->
-<div class="step active" id="checkStep1"><h3>Em qual tela você vai assistir?</h3><p class="sub">Escolha a plataforma para liberarmos o app certo pra você.</p><div class="options" id="platformOptions"><div class="opt" data-platform="tv"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 21h6M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="info"><b>TV Smart (Samsung / LG)</b><span>App Assist Plus ou Xcloud</span></div><div class="check"></div></div><div class="opt" data-platform="ios"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="6" y="2" width="12" height="20" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M11 19h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="info"><b>iPhone / iPad (iOS)</b><span>App Xcloud</span></div><div class="check"></div></div><div class="opt" data-platform="android"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="6" y="2" width="12" height="20" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M11 19h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="info"><b>Celular Android</b><span>App via link direto (IPTV Smarters Pro)</span></div><div class="check"></div></div></div><button class="btn btn-primary" id="toCheckStep2" disabled>Continuar</button></div>
+<div class="step active" id="checkStep1"><h3>Em qual tela você vai assistir?</h3><p class="sub">Escolha a plataforma para liberarmos o app certo pra você.</p><div class="options" id="platformOptions"><div class="opt" data-platform="tv"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 21h6M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="info"><b>TV Smart (Samsung / LG)</b><span>App Assist Plus ou Xcloud</span></div><div class="check"></div></div><div class="opt" data-platform="tvbox"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="8" y="18" width="8" height="2" stroke="currentColor" stroke-width="1.8"/><path d="M5 8h14M5 12h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="info"><b>TV Box (Android TV / Fire Stick)</b><span>IPTV Smarters Pro</span></div><div class="check"></div></div><div class="opt" data-platform="ios"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="6" y="2" width="12" height="20" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M11 19h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="info"><b>iPhone / iPad (iOS)</b><span>App Xcloud</span></div><div class="check"></div></div><div class="opt" data-platform="android"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="6" y="2" width="12" height="20" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M11 19h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="info"><b>Celular Android</b><span>App via link direto (IPTV Smarters Pro)</span></div><div class="check"></div></div></div><button class="btn btn-primary" id="toCheckStep2" disabled>Continuar</button></div>
 
 <!-- STEP 2: PLANO -->
 <div class="step" id="checkStep2"><h3>Confirme seu plano</h3><p class="sub">Renovação mensal, sem fidelidade.</p><div id="planOptions"><div class="plan" data-plan="completo" data-price="13"><div class="row"><span class="name">Completo</span><span class="price">R$ 13<small> /mês</small></span></div><div class="desc">Acesso a toda a programação disponível na plataforma.</div></div><div class="plan" data-plan="plus" data-price="17"><div class="row"><span class="name">Plus</span><span class="price">R$ 17<small> /mês</small></span></div><div class="desc">Tudo do Completo, com benefícios adicionais.</div></div></div><button class="btn btn-primary" id="toCheckStep3" disabled>Ir para pagamento</button><button class="btn btn-ghost" onclick="goToCheckStep(1)">Voltar</button></div>
 
 <!-- STEP 3: PAGAMENTO -->
-<div class="step" id="checkStep3"><h3>Como você quer pagar?</h3><p class="sub">Escolha Pix ou cartão de crédito.</p><div class="pay-tabs"><button class="pay-tab active" data-method="pix">Pix</button><button class="pay-tab" data-method="card">Cartão de crédito</button></div><div id="payPix"><div class="pix-box"><div class="pix-amount" id="pixAmount">R$ 0,00</div><div class="pix-plan-label" id="pixPlanLabel">Plano</div><div class="qr-pulse"><div id="qrcode"></div></div><div class="pix-code"><code id="pixCode">gerando código...</code><button class="copy-btn" id="copyBtn">Copiar</button></div></div><button class="btn btn-primary" id="confirmPaid">Já paguei ✅</button><p class="note">A confirmação é manual — clique em "Já paguei" somente após o Pix ser concluído.</p></div><div id="payCard" style="display:none;"><div class="pix-box"><div class="pix-amount" id="cardAmount">R$ 0,00</div><div class="pix-plan-label" id="cardPlanLabel">Plano</div><p class="note" style="margin-top:0;">Você será levado a uma tela segura da InfinitePay para inserir os dados do cartão (parcelamento em até 12x). Depois de pagar, você volta pra cá automaticamente.</p></div><button class="btn btn-primary" id="payCardBtn">Pagar com cartão</button><p class="note" id="cardError" style="display:none;color:#ef4444;"></p></div><button class="btn btn-ghost" onclick="goToCheckStep(2)">Voltar</button></div>
+<div class="step" id="checkStep3"><h3>Como você quer pagar?</h3><p class="sub">Escolha Pix ou cartão de crédito.</p><div class="pay-tabs"><button class="pay-tab active" data-method="pix">Pix</button><button class="pay-tab" data-method="card">Cartão de crédito</button></div><div id="payPix"><div class="pix-box"><div class="pix-amount" id="pixAmount">R$ 0,00</div><div class="pix-plan-label" id="pixPlanLabel">Plano</div><div class="qr-pulse"><div id="qrcode"></div></div><div class="pix-code"><code id="pixCode">gerando código...</code><button class="copy-btn" id="copyBtn">Copiar</button></div></div><button class="btn btn-primary" id="confirmPaid">✅ Já paguei</button><p class="note">A confirmação é manual — clique em "Já paguei" somente após o Pix ser concluído.</p></div><div id="payCard" style="display:none;"><div class="pix-box"><div class="pix-amount" id="cardAmount">R$ 0,00</div><div class="pix-plan-label" id="cardPlanLabel">Plano</div><p class="note" style="margin-top:0;">Você será levado a uma tela segura da InfinitePay para inserir os dados do cartão (parcelamento em até 12x). Depois de pagar, você volta pra cá automaticamente.</p></div><button class="btn btn-primary" id="payCardBtn">Pagar com cartão</button><p class="note" id="cardError" style="display:none;color:#ef4444;"></p></div><button class="btn btn-ghost" onclick="goToCheckStep(2)">Voltar</button></div>
 
 <!-- STEP 4: INSTALAÇÃO COM INSTRUÇÕES POR PLATAFORMA -->
 <div class="step" id="checkStep4"><h3>Pagamento confirmado 🎉</h3><p class="sub">Siga o passo a passo abaixo para instalar o app na sua plataforma.</p><div class="install-card" id="installCard"></div><a class="btn btn-whats" id="whatsBtn" href="#" target="_blank" rel="noopener">📱 Falar no WhatsApp e receber o código</a><button class="btn btn-ghost" id="restartBtn">Fazer nova ativação</button></div>
@@ -232,19 +307,83 @@
 <script>
 // CONFIG
 const PIX_KEY="33999670316",MERCHANT_NAME="EMERSON BRAZ",MERCHANT_CITY="CAMPANARIO",WHATSAPP_NUMBER="5533999670316",ANDROID_APK_URL="https://github.com/brazpitbull/CleanVids/releases/download/hhi/IPTV.Smarters.Pro.3.1.5.1.apk",INFINITEPAY_HANDLE="emerson-braz",PAYMENT_PROXY_URL="https://iptv.r2nhzsr9d2.workers.dev/";
-const PLAN_LABELS={completo:"Completo",plus:"Plus"},PLATFORM_LABELS={tv:"TV Smart (Samsung/LG)",ios:"iPhone/iPad (iOS)",android:"Celular Android"};
+const PLAN_LABELS={completo:"Completo",plus:"Plus"},PLATFORM_LABELS={tv:"TV Smart (Samsung/LG)",tvbox:"TV Box (Android TV / Fire Stick)",ios:"iPhone/iPad (iOS)",android:"Celular Android"};
 
-// INSTRUÇÕES POR PLATAFORMA COM LINK PARA ANDROID
+// INSTRUÇÕES POR PLATAFORMA
 const INSTALL_CONTENT={
     tv:{title:"📺 TV Smart (Samsung / LG)",steps:["Abra a loja de apps da sua TV (<b>Samsung Apps</b> ou <b>LG Content Store</b>).","Baixe o app <b>Assist Plus</b> (ou <b>Xcloud</b>).","Abra o app e anote o código exibido na tela inicial.","Envie esse código pelo WhatsApp para liberarmos seu acesso."]},
+    tvbox:{title:"📦 TV Box (Android TV / Fire Stick)",steps:[
+        `<b>Para instalar o IPTV Smarters Pro na sua TV Box, escolha uma das opções abaixo:</b>`,
+        `<div class="opcao-box"><strong>🔹 Opção 1 – Pendrive</strong><br>Baixe o aplicativo IPTV Smarters Pro através do link disponibilizado.<br>Copie o arquivo para um pendrive.<br>Conecte o pendrive à TV Box e instale o aplicativo.</div>`,
+        `<div class="opcao-box"><strong>🔹 Opção 2 – Celular Android</strong><br>Baixe o aplicativo IPTV Smarters Pro através do link disponibilizado no seu celular Android.<br>Instale o aplicativo <b>Send Files to TV</b>, disponível gratuitamente na loja de aplicativos.<br>Utilize o Send Files to TV para enviar o arquivo do IPTV Smarters Pro para a TV Box e realize a instalação.</div>`,
+        `<b>📥 Baixe o IPTV Smarters Pro:</b><br><a href="${ANDROID_APK_URL}" target="_blank" class="apk-btn" rel="noopener">📥 Baixar APK (IPTV Smarters Pro)</a>`,
+        `Após a instalação, abra o aplicativo e informe os dados de acesso que serão fornecidos após a confirmação do pagamento.`
+    ]},
     ios:{title:"📱 iPhone / iPad",steps:["Baixe o app <b>Xcloud</b> na App Store.","Abra o app e anote o código gerado na tela inicial.","Envie esse código pelo WhatsApp para ativarmos seu acesso.","Após a confirmação, feche e abra o app novamente."]},
     android:{title:"📱 Celular Android",steps:[`<b>Baixe o app IPTV Smarters Pro:</b><br><a href="${ANDROID_APK_URL}" target="_blank" class="apk-btn" rel="noopener">📥 Baixar APK (IPTV Smarters Pro)</a><br><small style="color:#6b8aaa;">Se necessário, ative "fontes desconhecidas" nas configurações.</small>`,"Abra o app e escolha a opção de login (Xtream Codes).","Envie uma mensagem pelo WhatsApp avisando que instalou.","Você receberá seu <b>usuário e senha</b> para acessar."]}};
 
 let state={platform:null,plan:null,price:null};
 
-function openCheckout(plan,price){document.getElementById('checkoutOverlay').classList.add('active');document.body.style.overflow='hidden';resetCheckout();document.querySelectorAll('#planOptions .plan').forEach(p=>{if(p.dataset.plan===plan){p.classList.add('selected');state.plan=plan;state.price=price;document.getElementById('toCheckStep3').disabled=false}});goToCheckStep(2)}
+// ===== NOTIFICAÇÃO DE ASSINATURA =====
+const nomes = ["Carlos Mendes","Ana Paula Santos","Roberto Almeida","Fernanda Lima","Marcos Oliveira","Patrícia Costa","Lucas Ferreira","Juliana Ribeiro","André Silva","Camila Souza","Rafael Gomes","Tatiana Martins","Eduardo Nunes","Larissa Lima","Gustavo Pereira","Amanda Costa","Bruno Alves","Débora Rocha","Thiago Santos","Márcia Oliveira"];
+const planosNomes = ["Completo","Plus","Completo","Plus","Completo","Completo","Plus","Completo","Plus","Completo"];
+let notifTimeout = null;
+let notifTimer = null;
+
+function mostrarNotificacao() {
+    const notif = document.getElementById('notificacao');
+    const nome = nomes[Math.floor(Math.random() * nomes.length)];
+    const plano = planosNomes[Math.floor(Math.random() * planosNomes.length)];
+    const planosPreco = { "Completo": "R$13", "Plus": "R$17" };
+    
+    document.getElementById('notifNome').textContent = nome;
+    document.getElementById('notifPlano').innerHTML = `assinou o plano <strong>${plano}</strong> (${planosPreco[plano]})`;
+    document.getElementById('notifTempo').textContent = 'Há poucos segundos';
+    
+    notif.classList.add('show');
+    
+    if (notifTimeout) clearTimeout(notifTimeout);
+    notifTimeout = setTimeout(() => {
+        notif.classList.remove('show');
+    }, 6000);
+}
+
+function fecharNotificacao() {
+    const notif = document.getElementById('notificacao');
+    notif.classList.remove('show');
+    if (notifTimeout) clearTimeout(notifTimeout);
+}
+
+function iniciarNotificacoes() {
+    setTimeout(mostrarNotificacao, 3000);
+    notifTimer = setInterval(mostrarNotificacao, 300000);
+}
+
+function pararNotificacoes() {
+    if (notifTimer) clearInterval(notifTimer);
+    if (notifTimeout) clearTimeout(notifTimeout);
+}
+
+document.addEventListener('DOMContentLoaded', iniciarNotificacoes);
+
+// ===== CHECKOUT FUNCTIONS =====
+function openCheckout(plan,price){
+    document.getElementById('checkoutOverlay').classList.add('active');
+    document.body.style.overflow='hidden';
+    resetCheckout();
+    state.plan = plan;
+    state.price = price;
+    document.querySelectorAll('#planOptions .plan').forEach(p=>{
+        if(p.dataset.plan===plan){
+            p.classList.add('selected');
+            document.getElementById('toCheckStep3').disabled=false;
+        }
+    });
+    goToCheckStep(1);
+}
+
 function closeCheckout(){document.getElementById('checkoutOverlay').classList.remove('active');document.body.style.overflow='';resetCheckout()}
-function resetCheckout(){state={platform:null,plan:null,price:null};document.querySelectorAll('#platformOptions .opt,#planOptions .plan').forEach(e=>e.classList.remove('selected'));document.getElementById('toCheckStep2').disabled=true;document.getElementById('toCheckStep3').disabled=true;document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));document.getElementById('checkStep1').classList.add('active');document.querySelectorAll('.progress .ch').forEach((c,i)=>{c.classList.remove('active','done');if(i===0)c.classList.add('active')})}
+function resetCheckout(){state={platform:null,plan:state.plan||null,price:state.price||null};document.querySelectorAll('#platformOptions .opt,#planOptions .plan').forEach(e=>e.classList.remove('selected'));document.getElementById('toCheckStep2').disabled=true;document.getElementById('toCheckStep3').disabled=true;document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));document.getElementById('checkStep1').classList.add('active');document.querySelectorAll('.progress .ch').forEach((c,i)=>{c.classList.remove('active','done');if(i===0)c.classList.add('active')});if(state.plan){document.querySelectorAll('#planOptions .plan').forEach(p=>{if(p.dataset.plan===state.plan){p.classList.add('selected');document.getElementById('toCheckStep3').disabled=false}})}}
 function goToCheckStep(step){const flash=document.getElementById('channelFlash');flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));document.getElementById('checkStep'+step).classList.add('active');document.querySelectorAll('.progress .ch').forEach(c=>{const n=parseInt(c.dataset.ch);c.classList.remove('active','done');if(n<step)c.classList.add('done');if(n===step)c.classList.add('active')});window.scrollTo({top:0,behavior:'smooth'})}
 
 document.querySelectorAll('#platformOptions .opt').forEach(opt=>{opt.addEventListener('click',function(){document.querySelectorAll('#platformOptions .opt').forEach(o=>o.classList.remove('selected'));this.classList.add('selected');state.platform=this.dataset.platform;document.getElementById('toCheckStep2').disabled=false})});
@@ -259,21 +398,30 @@ function buildPixPayload(amount){const gui=tlv('00','BR.GOV.BCB.PIX'),key=tlv('0
 function buildPix(){document.getElementById('pixAmount').textContent='R$ '+state.price.toFixed(2).replace('.',',');document.getElementById('pixPlanLabel').textContent='Plano '+PLAN_LABELS[state.plan]+' · '+PLATFORM_LABELS[state.platform];const payload=buildPixPayload(state.price);document.getElementById('pixCode').textContent=payload;document.getElementById('qrcode').innerHTML='';new QRCode(document.getElementById('qrcode'),{text:payload,width:190,height:190,colorDark:"#060a12",colorLight:"#ffffff"})}
 document.getElementById('copyBtn').addEventListener('click',function(){const code=document.getElementById('pixCode').textContent;navigator.clipboard.writeText(code).then(()=>{this.textContent='Copiado!';this.classList.add('copied');setTimeout(()=>{this.textContent='Copiar';this.classList.remove('copied')},1800)})});
 
-// FUNÇÃO QUE GERA AS INSTRUÇÕES ESPECÍFICAS POR PLATAFORMA
 function proceedToInstall(){
     const content=INSTALL_CONTENT[state.platform];
     const card=document.getElementById('installCard');
-    // Se for Android, os steps já tem o link do APK embutido
-    const stepsHtml = state.platform === 'android' 
-        ? content.steps.map(s => `<li>${s}</li>`).join('')
-        : content.steps.map(s => `<li>${s}</li>`).join('');
+    const stepsHtml = content.steps.map(s => `<li>${s}</li>`).join('');
     card.innerHTML = `<h3>${content.title}</h3><ol>${stepsHtml}</ol>`;
 
     const msg = `Olá! Fiz o pagamento do plano ${PLAN_LABELS[state.plan]} para ${PLATFORM_LABELS[state.platform]}. Poderia me enviar meu código de ativação?`;
     document.getElementById('whatsBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     goToCheckStep(4);
     if(typeof confetti==='function'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const c=['#3b82f6','#60a5fa','#06b6d4','#f59e0b'];confetti({particleCount:90,spread:75,startVelocity:42,origin:{y:.55},colors:c});setTimeout(()=>confetti({particleCount:50,angle:60,spread:60,origin:{x:0,y:.6},colors:c}),180);setTimeout(()=>confetti({particleCount:50,angle:120,spread:60,origin:{x:1,y:.6},colors:c}),180)}}
-document.getElementById('confirmPaid').addEventListener('click',proceedToInstall);
+
+document.getElementById('confirmPaid').addEventListener('click',function(){
+    if(!state.platform){
+        alert('⚠️ Por favor, selecione a plataforma onde vai assistir antes de confirmar o pagamento.');
+        goToCheckStep(1);
+        return;
+    }
+    if(!state.plan){
+        alert('⚠️ Por favor, selecione um plano.');
+        goToCheckStep(2);
+        return;
+    }
+    proceedToInstall();
+});
 
 document.getElementById('payCardBtn').addEventListener('click',async function(){const btn=this,errBox=document.getElementById('cardError');errBox.style.display='none';btn.disabled=true;btn.textContent='Gerando link seguro...';const orderNsu='IPTV-'+Date.now();sessionStorage.setItem('checkoutState',JSON.stringify({...state,orderNsu}));const cleanUrl=window.location.origin+window.location.pathname;try{const resp=await fetch(PAYMENT_PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle:INFINITEPAY_HANDLE,redirect_url:cleanUrl,order_nsu:orderNsu,items:[{quantity:1,price:Math.round(state.price*100),description:`Plano ${PLAN_LABELS[state.plan]} - ${PLATFORM_LABELS[state.platform]}`}]})});if(!resp.ok)throw new Error('Falha ao criar o link (status '+resp.status+')');const data=await resp.json();if(!data.url)throw new Error('Resposta sem link de pagamento');window.location.href=data.url}catch(err){btn.disabled=false;btn.textContent='Pagar com cartão';errBox.textContent='Não consegui gerar o link de pagamento agora. Tente novamente ou use o Pix. ('+err.message+')';errBox.style.display='block'}});
 (function(){const params=new URLSearchParams(window.location.search);if(params.has('receipt_url')||params.has('capture_method')||params.has('slug')){const saved=sessionStorage.getItem('checkoutState');if(saved){state=JSON.parse(saved);window.history.replaceState({},document.title,window.location.pathname);const fn=()=>{document.getElementById('checkoutOverlay').classList.add('active');document.body.style.overflow='hidden';document.querySelectorAll('#planOptions .plan').forEach(p=>{if(p.dataset.plan===state.plan)p.classList.add('selected')});proceedToInstall()};document.addEventListener('DOMContentLoaded',fn);if(document.readyState!=='loading')fn()}}})();
